@@ -15,7 +15,7 @@ python -m pip install -e .
 portkit --language es start "D:\Proyectos\MiPort" --name "Mi port" --approach native --source-platform PC --target-platform Switch
 ```
 
-`start` pregunta por la preparación y crea archivos bajo `.portkit`: checklist inicial, manifiesto de progreso, catálogo de mecánicas, registro del proyecto y matriz de pruebas. Las plantillas iniciales no representan progreso medido; ajusta requisitos y pesos al primer hito real.
+En un terminal interactivo, `start` primero permite elegir Switch o PS Vita como plataforma destino y luego pregunta por la preparación. También puedes indicar el destino con `--target-platform`. El comando crea archivos bajo `.portkit`: checklist inicial, manifiesto de progreso, catálogo de mecánicas, registro del proyecto y matriz de pruebas. Las plantillas iniciales no representan progreso medido; ajusta requisitos y pesos al primer hito real.
 
 Si el proyecto ya tiene `.portkit`, usa `portkit --language es extend "D:\Proyectos\MiPort"`. Solo agrega archivos que falten y conserva los manifiestos existentes. Para usar el módulo sin instalar el comando, ejecuta `python -m portkit --language es ...`.
 
