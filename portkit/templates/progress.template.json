@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "New Game Port",
+    "kind": "native-port",
+    "source_platform": "PC",
+    "target_platform": "Nintendo Switch"
+  },
+  "policy": { "stale_after_days": 90 },
+  "requirements": [
+    {
+      "id": "runtime-boot", "category": "platform", "title": "Application boots on target",
+      "weight": 20, "status": "planned", "gate": true, "minimum_gate_evidence": "device_test",
+      "acceptance_criteria": [
+        { "id": "boot", "text": "The release build reaches the title screen on target hardware.", "met": false },
+        { "id": "resources", "text": "Required game data loads without fallback errors.", "met": false }
+      ], "evidence": []
+    },
+    {
+      "id": "core-loop", "category": "gameplay", "title": "Core gameplay loop",
+      "weight": 35, "status": "planned", "gate": true, "minimum_gate_evidence": "device_test",
+      "acceptance_criteria": [
+        { "id": "input", "text": "A player can issue the main action and receive expected feedback.", "met": false },
+        { "id": "save", "text": "A checkpoint can be saved and restored on target hardware.", "met": false }
+      ], "evidence": []
+    },
+    {
+      "id": "campaign-content", "category": "content", "title": "Campaign content coverage",
+      "weight": 25, "status": "planned", "gate": false,
+      "acceptance_criteria": [
+        { "id": "maps", "text": "All in-scope maps load from the normal campaign flow.", "met": false },
+        { "id": "objectives", "text": "Every objective has documented pass and failure conditions.", "met": false }
+      ], "evidence": []
+    },
+    {
+      "id": "presentation", "category": "presentation", "title": "Audio, image, and accessible controls",
+      "weight": 20, "status": "planned", "gate": false,
+      "acceptance_criteria": [
+        { "id": "audio", "text": "Sound and music mix correctly on the target device.", "met": false },
+        { "id": "controls", "text": "Touch and controller input remain usable at supported resolutions.", "met": false }
+      ], "evidence": []
+    }
+  ]
+}
