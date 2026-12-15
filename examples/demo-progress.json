@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "project": { "name": "Project Lantern (fictional demo)", "kind": "native-port", "source_platform": "desktop", "target_platform": "handheld" },
+  "policy": { "stale_after_days": 90 },
+  "requirements": [
+    {
+      "id": "boot", "category": "platform", "title": "Boot to title on the target", "weight": 20,
+      "status": "verified", "gate": true, "minimum_gate_evidence": "device_test",
+      "acceptance_criteria": [
+        { "id": "title", "text": "Release build shows title screen on target hardware.", "met": false }
+      ],
+      "evidence": [
+        { "kind": "emulator_test", "result": "pass", "scope": "emulator model X", "checked_at": "2026-12-10", "reference": "artifacts/boot-capture.png" }
+      ]
+    },
+    {
+      "id": "input", "category": "controls", "title": "Controller movement and selection", "weight": 25,
+      "status": "implemented", "gate": false,
+      "acceptance_criteria": [
+        { "id": "movement", "text": "Movement command reaches the intended tile.", "met": false }
+      ],
+      "evidence": [
+        { "kind": "automated_test", "result": "pass", "scope": "desktop CI", "checked_at": "2026-12-12", "reference": "commit:abc123 / test:controller-route" }
+      ]
+    },
+    {
+      "id": "first-mission", "category": "gameplay", "title": "Complete the first mission without scripted overrides", "weight": 40,
+      "status": "in_progress", "gate": true, "minimum_gate_evidence": "device_test",
+      "acceptance_criteria": [
+        { "id": "win", "text": "Normal play reaches the authored success screen.", "met": false },
+        { "id": "failure", "text": "Normal play reaches the authored failure screen when required.", "met": false }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "audio", "category": "presentation", "title": "Mix music and effects on hardware", "weight": 15,
+      "status": "planned", "gate": false,
+      "acceptance_criteria": [
+        { "id": "mix", "text": "Music and effects play together without clipping.", "met": false }
+      ],
+      "evidence": []
+    }
+  ]
+}
