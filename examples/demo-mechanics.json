@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "game": { "name": "Project Lantern (fictional demo)", "version": "prototype-0.4" },
+  "mechanics": [
+    {
+      "id": "move-command", "name": "Point-and-click movement", "category": "movement",
+      "summary": "The selected unit attempts a route to a walkable point.",
+      "status": "reproduced", "trigger": "Player taps or clicks a walkable map location.",
+      "rules": ["The route ends at the closest reachable point.", "A blocked route returns a visible failure cue."],
+      "inputs": ["selected unit", "screen coordinate"], "outputs": ["path", "movement animation", "arrival state"],
+      "feedback": "A route marker appears and the unit begins moving.",
+      "dependencies": [], "sources": ["capture: observations/move-order-01.png", "test: route-to-walkable-target"],
+      "tests": ["walkable target", "blocked target", "target across elevation"], "last_verified": "2026-12-12"
+    },
+    {
+      "id": "stealth-vision", "name": "Guard vision detection", "category": "stealth",
+      "summary": "Guards detect units that enter their visible area under the authored visibility rules.",
+      "status": "observed", "trigger": "A guard has line of sight to a player unit.",
+      "rules": ["Detection depends on distance and facing.", "Occlusion can block detection."],
+      "inputs": ["unit position", "guard facing", "cover"], "outputs": ["alert state", "combat response"],
+      "feedback": "Guard animation and alert audio communicate detection.",
+      "dependencies": ["move-command"], "sources": ["capture: observations/guard-cone-02.png"],
+      "tests": [], "last_verified": "2026-12-08"
+    }
+  ]
+}
