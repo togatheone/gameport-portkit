@@ -257,6 +257,15 @@ def main(argv: list[str] | None = None) -> int:
             matrix = json.loads((templates / "test-matrix.template.json").read_text(encoding="utf-8"))
             matrix["project"] = args.name
             if sys.stdin.isatty() and not args.non_interactive:
+                if args.target_platform == "unspecified":
+                    print(tr(args.language, "start.platform.prompt"))
+                    platform_choices = {"1": "Switch", "2": "PS Vita"}
+                    while True:
+                        selection = input("  [1/2]: ").strip()
+                        if selection in platform_choices:
+                            args.target_platform = platform_choices[selection]
+                            break
+                        print("  Choose 1 for Switch or 2 for PS Vita.")
                 print("\n" + tr(args.language, "start.prompt") + "\n")
                 for check in checklist["checks"]:
                     print(f"[{check['impact']}] {check['question']}")

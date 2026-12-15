@@ -18,7 +18,7 @@ portkit start . --name "My Game Port"
 
 This creates readiness, progress, mechanics, planning, and test-matrix files under `.portkit`. Keep them in the project repository and update them as evidence is collected. The smaller `init` command remains available to create only the progress and mechanics files.
 
-For a guided pre-port start, use `portkit start <project-directory> --name "My Port"`. It asks about readiness, then creates the tracking files plus `.portkit/readiness.json`, `.portkit/planning.json`, `.portkit/test-matrix.json`, a human-readable preflight report, and a start-here guide. `--non-interactive` leaves all checks unknown. Preflight is a separate checklist, not a progress percentage or certification.
+For a guided pre-port start, use `portkit start <project-directory> --name "My Port"`. In an interactive terminal, PortKit first asks whether the target is Switch or PS Vita, then asks about readiness. It creates the tracking files plus `.portkit/readiness.json`, `.portkit/planning.json`, `.portkit/test-matrix.json`, a human-readable preflight report, and a start-here guide. Pass `--target-platform` to choose the target directly, or use `--non-interactive` to leave readiness checks unknown without prompting. Preflight is a separate checklist, not a progress percentage or certification.
 
 For an existing project that already has `.portkit` files, `portkit extend <project-directory>` adds only missing readiness, planning, and test-matrix files. Existing progress and mechanics manifests are left intact.
 

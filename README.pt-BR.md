@@ -25,7 +25,7 @@ Relatórios, prompts de prontidão e arquivos iniciais podem ser gerados em `en-
 
 ## Antes de começar um port
 
-Rode o assistente no diretório do projeto. Ele pergunta sobre pré-requisitos e cria a checklist, os modelos de progresso e o catálogo de mecânicas:
+Rode o assistente no diretório do projeto. Em um terminal interativo, ele começa perguntando se o alvo é Switch ou PS Vita; depois pergunta sobre pré-requisitos e cria a checklist, os modelos de progresso e o catálogo de mecânicas. A escolha também pode ser informada com `--target-platform`:
 
 ```powershell
 portkit start "D:\Projetos\MeuPort" --name "Meu port" --approach native --source-platform PC --target-platform Switch
