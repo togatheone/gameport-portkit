@@ -1,0 +1,22 @@
+name: Evidence-based progress report
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.portkit/progress.json'
+      - 'portkit/**'
+      - '.github/workflows/port-progress.yml'
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Render progress report
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: python -m portkit progress report .portkit/progress.json --github-summary
